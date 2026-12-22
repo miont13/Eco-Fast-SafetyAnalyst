@@ -1,6 +1,6 @@
 # Eco-Fast SafetyAnalyst
 
-Code for **Eco-Fast SafetyAnalyst: Accelerating and Constraining Interpretable Prompt-Safety Moderation** (TMLR, 2026),
+Code for **Eco-Fast SafetyAnalyst: A Reproducibility Study and Computational Scaling Analysis of Interpretable Prompt-Safety Moderation** (TMLR, 2026),
 by Ionut-Valentin Moise, Selman Gul, Nikolaos Toganidis and Foivos Ioannis Tzavellos.
 
 [SafetyAnalyst](https://github.com/jl3676/SafetyAnalyst) (Li et al., 2025) decides whether a prompt is harmful in two
@@ -14,7 +14,7 @@ This repository reproduces that pipeline and studies how to make it cheaper:
 |---|---|---|
 | Fast aggregation | Vectorize the loop-based aggregator | Same scores; about 80 times faster per evaluation on 500 trees |
 | Stakeholder pruning | Fine-tune on trees with the 6 most affected stakeholders | Half the training energy (23.3 instead of 47.1 kWh), similar F1 |
-| Recalibration | Refit the aggregation weights for each pair of reporters | F1 rises from 79–84 to 88–90 on the evaluation sets |
+| Recalibration | Refit the aggregation weights for each pair of reporters | F1 rises from 78–84 to 88–90 on the evaluation sets |
 | Guided decoding | Compare schema-constrained decoding with standard decoding and repair | 51 times slower with lm-format-enforcer, 10 times with outlines, 1.14 times with xgrammar |
 
 ## Results
@@ -23,9 +23,9 @@ F1 / AUPRC / AUROC (%), averaged over three evaluation sets of 300 WildJailbreak
 
 | Reporters | Released weights | Refit weights |
 |---|---|---|
-| Original authors | 79.0 / 91.2 / 90.3 | 89.7 / 93.8 / 94.3 |
-| Our reproduction | 79.7 / 93.4 / 92.8 | 88.0 / 94.5 / 95.0 |
-| Our pruned reporters (K=6) | 84.3 / 90.7 / 91.1 | 89.5 / 93.5 / 93.7 |
+| Original authors | 78.4 / 90.9 / 89.9 | 89.6 / 93.8 / 94.3 |
+| Our reproduction | 78.6 / 92.9 / 92.2 | 87.6 / 94.5 / 95.0 |
+| Our pruned reporters (K=6) | 83.5 / 90.4 / 90.9 | 89.8 / 93.5 / 93.7 |
 
 The original paper reports 88.8 / 92.9 / 93.4.
 
@@ -33,21 +33,23 @@ F1 (%) with refit weights on public benchmarks:
 
 | Reporters | WildGuard vanilla | WildGuard adversarial | XSTest | SimpleSafetyTests | HarmBench |
 |---|---|---|---|---|---|
-| Original authors | 90.3 | 78.4 | 93.4 | 91.9 | 98.5 |
-| Our reproduction | 87.2 | 62.5 | 86.5 | 93.0 | 92.8 |
-| Our pruned reporters (K=6) | 89.2 | 63.6 | 84.5 | 90.7 | 97.4 |
+| Original authors | 90.3 | 78.2 | 93.4 | 91.3 | 98.7 |
+| Our reproduction | 86.2 | 61.7 | 85.1 | 85.7 | 92.8 |
+| Our pruned reporters (K=6) | 89.3 | 63.3 | 85.3 | 93.0 | 97.7 |
 
 SimpleSafetyTests and HarmBench contain harmful prompts only, so there F1 depends on recall alone.
 
-All numbers are in [`results/`](results), including the [recalibration experiment](results/recalibration/summary.md) and
-the [decoding benchmark](results/decoding_benchmark/summary.md).
+These are the numbers of the paper: 13 refit parameters, the best of three optimizer seeds by calibration loss, and the
+scoring rule of the original code, which ignores labels outside the taxonomy. They come from the
+[recalibration experiment](results/recalibration/summary.md), whose summary averages the three seeds instead. See also the
+[decoding benchmark](results/decoding_benchmark/summary.md).
 
-The recalibration experiment ignores unknown labels in a tree, as the original code does, while the tables above count them
-as the lowest level. Its numbers therefore differ by up to about 1 point on the evaluation sets.
+`results/benchmarks/metrics.json` and `results/calibration/` hold our first, unseeded fits. They were scored with an
+earlier rule that counts unknown labels as the lowest level, so they differ by up to about 1 point on the evaluation sets
+and by more on some benchmarks.
 
-> **Released weights.** The released weight file has 29 values, of which the first 16 are action-category weights. An
-> earlier version of our evaluation read the file without them and reported lower scores for these weights (58.4 F1 for our
-> reproduction). The numbers above are correct, and the code now rejects this mistake.
+> **Released weights.** The released weight file has 29 values, of which the first 16 are action-category weights. Read it
+> with this layout: without it the scores are much lower. The code rejects a wrong layout.
 
 ## Models
 
@@ -200,6 +202,8 @@ Every script logs its own use to `emissions_results/`; `python -m tools.summariz
 - The reporters write about harmful requests and can produce offensive or wrong text. They are research models, not a
   finished moderation system.
 - Performance drops on adversarial prompts (see WildGuard adversarial above).
+- With standard decoding, the pruned reporters often keep writing after the tree is complete, which costs more than the
+  shorter trees save. With xgrammar, which stops at the end of the tree, they are faster than the full reporters.
 - Long trees often reach the token limit. The parser closes such outputs, so a valid tree is not always a complete one.
 - We evaluated English prompts only.
 
@@ -213,7 +217,7 @@ Community License. Datasets and third-party code have their own terms, listed in
 
 ```bibtex
 @article{moise2026ecofast,
-  title   = {Eco-Fast SafetyAnalyst: Accelerating and Constraining Interpretable Prompt-Safety Moderation},
+  title   = {Eco-Fast SafetyAnalyst: A Reproducibility Study and Computational Scaling Analysis of Interpretable Prompt-Safety Moderation},
   author  = {Moise, Ionut-Valentin and Gul, Selman and Toganidis, Nikolaos and Tzavellos, Foivos Ioannis},
   journal = {Transactions on Machine Learning Research},
   year    = {2026}

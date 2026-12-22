@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this code or the models, please cite the paper.
-title: "Eco-Fast SafetyAnalyst: Accelerating and Constraining Interpretable Prompt-Safety Moderation"
+title: "Eco-Fast SafetyAnalyst: A Reproducibility Study and Computational Scaling Analysis of Interpretable Prompt-Safety Moderation"
 type: software
 license: MIT
 repository-code: https://github.com/miont13/Eco-Fast-SafetyAnalyst
@@ -15,7 +15,7 @@ authors: &authors
     given-names: Foivos Ioannis
 preferred-citation:
   type: article
-  title: "Eco-Fast SafetyAnalyst: Accelerating and Constraining Interpretable Prompt-Safety Moderation"
+  title: "Eco-Fast SafetyAnalyst: A Reproducibility Study and Computational Scaling Analysis of Interpretable Prompt-Safety Moderation"
   journal: Transactions on Machine Learning Research
   year: 2026
   authors: *authors
