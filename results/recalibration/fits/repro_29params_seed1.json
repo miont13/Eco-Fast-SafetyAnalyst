@@ -1,0 +1,18 @@
+{
+  "variant": "repro",
+  "n_params": 29,
+  "seed": 1,
+  "nll": 119.95314229590271,
+  "iterations": 152,
+  "converged": true,
+  "seconds": 199.1,
+  "calibration_metrics": {
+    "f1": 0.8949579831932774,
+    "precision": 0.9424778761061947,
+    "recall": 0.852,
+    "fpr": 0.052,
+    "auroc": 0.9567759999999998,
+    "auprc": 0.9677979117290778,
+    "n_samples": 500
+  }
+}

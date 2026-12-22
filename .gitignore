@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Downloaded or generated: third-party code, data and weights
+/src/upstream/
+/saved_params/
+/open-instruct-repo/
+/fine-tuning_data/
+/data/calibration_prompts.jsonl
+/data/eval_sets/
+/work/
+
+# Logs
+/emissions_results/
+/runs_out_err/*
+!/runs_out_err/.gitkeep
+wandb/

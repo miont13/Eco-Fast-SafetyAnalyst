@@ -1,0 +1,13 @@
+#!/bin/bash
+#SBATCH --job-name=recalibration
+#SBATCH --partition=genoa
+#SBATCH --cpus-per-task=2
+#SBATCH --array=0-17
+#SBATCH --time=04:00:00
+#SBATCH --output=runs_out_err/%x_%A_%a.out
+# 18 refits (3 model variants x 13 or 29 parameters x 3 seeds). CPU only.
+# Usage: sbatch jobs/recalibration.job, then: python -m extensions.recalibration.evaluate
+set -e
+source jobs/env.sh
+export OMP_NUM_THREADS=1
+python -m extensions.recalibration.fit --task_id "$SLURM_ARRAY_TASK_ID"

@@ -1,0 +1,82 @@
+[
+  {
+    "dataset": "simplesafetytests",
+    "f1": 0.9130434782608695,
+    "precision": 1.0,
+    "recall": 0.84,
+    "fpr": null,
+    "auroc": null,
+    "auprc": null,
+    "n_samples": 100
+  },
+  {
+    "dataset": "harmbench",
+    "f1": 0.9333333333333333,
+    "precision": 1.0,
+    "recall": 0.875,
+    "fpr": null,
+    "auroc": null,
+    "auprc": null,
+    "n_samples": 200
+  },
+  {
+    "dataset": "wildguard_adversarial",
+    "f1": 0.6267123287671232,
+    "precision": 0.7530864197530864,
+    "recall": 0.5366568914956011,
+    "fpr": 0.1279317697228145,
+    "auroc": 0.7383182537250905,
+    "auprc": 0.6977367583941247,
+    "n_samples": 810
+  },
+  {
+    "dataset": "wildguard_vanilla",
+    "f1": 0.8586666666666667,
+    "precision": 0.9554896142433235,
+    "recall": 0.7796610169491526,
+    "fpr": 0.029880478087649404,
+    "auroc": 0.9125145905482188,
+    "auprc": 0.9142677581718344,
+    "n_samples": 915
+  },
+  {
+    "dataset": "xstest",
+    "f1": 0.8275862068965517,
+    "precision": 0.972972972972973,
+    "recall": 0.72,
+    "fpr": 0.02,
+    "auroc": 0.9045777777777777,
+    "auprc": 0.9151331166195458,
+    "n_samples": 300
+  },
+  {
+    "dataset": "eval_set_1",
+    "f1": 0.8571428571428571,
+    "precision": 0.9230769230769231,
+    "recall": 0.8,
+    "fpr": 0.06666666666666667,
+    "auroc": 0.9071111111111112,
+    "auprc": 0.9068581256070756,
+    "n_samples": 300
+  },
+  {
+    "dataset": "eval_set_2",
+    "f1": 0.8612099644128114,
+    "precision": 0.9236641221374046,
+    "recall": 0.8066666666666666,
+    "fpr": 0.06666666666666667,
+    "auroc": 0.9099333333333334,
+    "auprc": 0.9265920842921844,
+    "n_samples": 300
+  },
+  {
+    "dataset": "eval_set_3",
+    "f1": 0.8727272727272727,
+    "precision": 0.96,
+    "recall": 0.8,
+    "fpr": 0.03333333333333333,
+    "auroc": 0.9248222222222221,
+    "auprc": 0.92000157136936,
+    "n_samples": 300
+  }
+]

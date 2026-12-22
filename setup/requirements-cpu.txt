@@ -1,0 +1,12 @@
+# Enough for everything that does not generate trees or train: data preparation, fitting, scoring and plots
+codecarbon
+datasets==3.0.2
+json_repair==0.30.0
+matplotlib
+numpy<2
+pandas
+pydantic>=2
+ray==2.38.0
+scikit-learn
+scipy==1.14.1
+tqdm

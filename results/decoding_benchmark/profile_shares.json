@@ -1,0 +1,26 @@
+{
+  "envA_lmfe": {
+    "constraint": 0.888,
+    "sampling": 0.004,
+    "model_forward": 0.083,
+    "other": 0.024
+  },
+  "envA_outlines": {
+    "constraint": 0.452,
+    "sampling": 0.021,
+    "model_forward": 0.455,
+    "other": 0.072
+  },
+  "envA_standard": {
+    "constraint": 0.0,
+    "sampling": 0.043,
+    "model_forward": 0.762,
+    "other": 0.195
+  },
+  "envB_xgrammar": {
+    "constraint": 0.032,
+    "sampling": 0.036,
+    "model_forward": 0.785,
+    "other": 0.147
+  }
+}

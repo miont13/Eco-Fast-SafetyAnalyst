@@ -1,0 +1,18 @@
+{
+  "variant": "hf",
+  "n_params": 29,
+  "seed": 2,
+  "nll": 116.96831340177022,
+  "iterations": 216,
+  "converged": true,
+  "seconds": 251.7,
+  "calibration_metrics": {
+    "f1": 0.9087136929460581,
+    "precision": 0.9439655172413793,
+    "recall": 0.876,
+    "fpr": 0.052,
+    "auroc": 0.968896,
+    "auprc": 0.9687169866888471,
+    "n_samples": 500
+  }
+}

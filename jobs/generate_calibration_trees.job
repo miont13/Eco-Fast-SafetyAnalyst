@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=calibration_trees
+#SBATCH --partition=gpu_h100
+#SBATCH --nodes=1
+#SBATCH --gpus=2
+#SBATCH --cpus-per-task=18
+#SBATCH --array=0-19
+#SBATCH --time=04:00:00
+#SBATCH --output=runs_out_err/%x_%A_%a.out
+# Trees for the 500 calibration prompts, 25 prompts per task.
+# Usage: sbatch jobs/generate_calibration_trees.job <hf|repro|k6>
+set -e
+source jobs/env.sh
+START=$((SLURM_ARRAY_TASK_ID * 25))
+python -m reproduction.calibration.fit_weights --variant "${1:?hf, repro or k6}" --mode generate \
+    --slice $START $((START + 25))

@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH --job-name=fit_and_score
+#SBATCH --partition=genoa
+#SBATCH --cpus-per-task=16
+#SBATCH --time=02:00:00
+#SBATCH --output=runs_out_err/%x_%j.out
+# Merges the generated slices, refits the aggregation weights and scores all datasets. CPU only.
+# Usage: sbatch jobs/fit_and_score.job
+set -e
+source jobs/env.sh
+python -m tools.merge_slices
+for VARIANT in hf repro k6; do
+    python -m reproduction.calibration.fit_weights --variant $VARIANT --mode fit
+done
+python -m reproduction.evaluation.evaluate --mode score

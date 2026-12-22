@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use this code or the models, please cite the paper.
+title: "Eco-Fast SafetyAnalyst: Accelerating and Constraining Interpretable Prompt-Safety Moderation"
+type: software
+license: MIT
+repository-code: https://github.com/miont13/Eco-Fast-SafetyAnalyst
+authors: &authors
+  - family-names: Moise
+    given-names: Ionut-Valentin
+  - family-names: Gul
+    given-names: Selman
+  - family-names: Toganidis
+    given-names: Nikolaos
+  - family-names: Tzavellos
+    given-names: Foivos Ioannis
+preferred-citation:
+  type: article
+  title: "Eco-Fast SafetyAnalyst: Accelerating and Constraining Interpretable Prompt-Safety Moderation"
+  journal: Transactions on Machine Learning Research
+  year: 2026
+  authors: *authors

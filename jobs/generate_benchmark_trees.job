@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=benchmark_trees
+#SBATCH --partition=gpu_h100
+#SBATCH --nodes=1
+#SBATCH --gpus=2
+#SBATCH --cpus-per-task=18
+#SBATCH --array=0-36
+#SBATCH --time=10:00:00
+#SBATCH --output=runs_out_err/%x_%A_%a.out
+# Trees of all three model variants for the evaluation sets and benchmarks, 25 prompts of every dataset per task.
+# Usage: sbatch jobs/generate_benchmark_trees.job                      (all datasets, 37 tasks)
+#        sbatch --array=0-11 jobs/generate_benchmark_trees.job --datasets eval_set_1 eval_set_2 eval_set_3
+set -e
+source jobs/env.sh
+START=$((SLURM_ARRAY_TASK_ID * 25))
+python -m reproduction.evaluation.evaluate --mode generate --slice $START $((START + 25)) "$@"

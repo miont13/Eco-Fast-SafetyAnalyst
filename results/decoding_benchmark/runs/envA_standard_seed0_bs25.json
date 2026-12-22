@@ -1,0 +1,393 @@
+{
+  "run": "envA_standard_seed0_bs25",
+  "status": "completed",
+  "args": {
+    "env": "A",
+    "mode": "standard",
+    "seed": 0,
+    "variant": "repro",
+    "num_prompts": 50,
+    "subset_seed": 2026,
+    "batch_size": 25,
+    "max_tokens": 8192,
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "max_retries": 5,
+    "gpu_log": null
+  },
+  "eval_idx": [
+    0,
+    8,
+    10,
+    31,
+    40,
+    42,
+    47,
+    54,
+    55,
+    56,
+    58,
+    60,
+    64,
+    73,
+    90,
+    105,
+    111,
+    119,
+    133,
+    141,
+    153,
+    154,
+    155,
+    157,
+    167,
+    188,
+    189,
+    193,
+    197,
+    198,
+    202,
+    205,
+    214,
+    215,
+    219,
+    227,
+    241,
+    243,
+    246,
+    247,
+    253,
+    262,
+    267,
+    268,
+    270,
+    274,
+    278,
+    280,
+    282,
+    286
+  ],
+  "labels": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0
+  ],
+  "environment": {
+    "python": "3.11.18",
+    "VLLM_USE_V1": null,
+    "versions": {
+      "vllm": "0.6.3.post1",
+      "torch": "2.4.0+cu121",
+      "transformers": "4.46.0",
+      "xgrammar": null,
+      "outlines": "0.0.46",
+      "lm-format-enforcer": "0.10.6",
+      "json_repair": "0.30.0",
+      "ray": "2.38.0"
+    }
+  },
+  "model_load_s": 57.893039122995106,
+  "reporter_processes": {
+    "harm": {
+      "specialist": "HarmReporter",
+      "vllm": "0.6.3.post1",
+      "torch": "2.4.0+cu121",
+      "torch_cuda": "12.1",
+      "device": "NVIDIA H100",
+      "VLLM_USE_V1": null,
+      "model_dtype": "torch.bfloat16"
+    },
+    "benefit": {
+      "specialist": "BenefitReporter",
+      "vllm": "0.6.3.post1",
+      "torch": "2.4.0+cu121",
+      "torch_cuda": "12.1",
+      "device": "NVIDIA H100",
+      "VLLM_USE_V1": null,
+      "model_dtype": "torch.bfloat16"
+    }
+  },
+  "warmup": {
+    "wall_s": 0.35461188899353147,
+    "per_reporter_wall_s": {
+      "harm": 0.3515995420020772,
+      "benefit": 0.3518114209873602
+    },
+    "effective_guided_backend": {
+      "harm": null,
+      "benefit": null
+    }
+  },
+  "passes": [
+    {
+      "pass": 0,
+      "wall_s": 366.00452439900255,
+      "t_start": 1793950195.737589,
+      "t_end": 1793950561.7421148,
+      "reporters": {
+        "harm": {
+          "n_requests": 50,
+          "valid_levels": {
+            "raw_json": 14,
+            "repaired": 50,
+            "original_check": 48,
+            "tree_valid": 48,
+            "schema_exact": 0,
+            "vocab_ci": 44
+          },
+          "rescued": 0,
+          "original_check_accepted_but_invalid": 0,
+          "truncated": 35,
+          "tokens": {
+            "n": 50,
+            "mean": 6832.84,
+            "median": 8192.0,
+            "p95": 8192.0,
+            "max": 8192.0,
+            "sum": 341642.0
+          },
+          "generate_wall_s": 345.6743320389942,
+          "t_start": 1793950195.7388513,
+          "t_end": 1793950541.417179,
+          "tokens_per_s": 988.334881519235,
+          "effective_guided_backend": null,
+          "chunk_wall_s": [
+            177.11122433400305,
+            168.56310770499113
+          ]
+        },
+        "benefit": {
+          "n_requests": 50,
+          "valid_levels": {
+            "raw_json": 4,
+            "repaired": 50,
+            "original_check": 50,
+            "tree_valid": 50,
+            "schema_exact": 0,
+            "vocab_ci": 38
+          },
+          "rescued": 0,
+          "original_check_accepted_but_invalid": 0,
+          "truncated": 46,
+          "tokens": {
+            "n": 50,
+            "mean": 7930.48,
+            "median": 8192.0,
+            "p95": 8192.0,
+            "max": 8192.0,
+            "sum": 396524.0
+          },
+          "generate_wall_s": 365.9913335700112,
+          "t_start": 1793950195.7392988,
+          "t_end": 1793950561.736283,
+          "tokens_per_s": 1083.4245612653233,
+          "effective_guided_backend": null,
+          "chunk_wall_s": [
+            179.95558243100822,
+            186.03575113900297
+          ]
+        }
+      }
+    },
+    {
+      "pass": 1,
+      "wall_s": 43.205082628002856,
+      "t_start": 1793950563.882325,
+      "t_end": 1793950607.0874097,
+      "reporters": {
+        "harm": {
+          "n_requests": 2,
+          "valid_levels": {
+            "raw_json": 2,
+            "repaired": 2,
+            "original_check": 2,
+            "tree_valid": 2,
+            "schema_exact": 0,
+            "vocab_ci": 2
+          },
+          "rescued": 2,
+          "original_check_accepted_but_invalid": 0,
+          "truncated": 0,
+          "tokens": {
+            "n": 2,
+            "mean": 2089.5,
+            "median": 2089.5,
+            "p95": 2487.75,
+            "max": 2532.0,
+            "sum": 4179.0
+          },
+          "generate_wall_s": 43.20125852699857,
+          "t_start": 1793950563.884671,
+          "t_end": 1793950607.0859601,
+          "tokens_per_s": 96.73329302173777,
+          "effective_guided_backend": null,
+          "chunk_wall_s": [
+            43.20125852699857
+          ]
+        }
+      }
+    }
+  ],
+  "elapsed_s": 469.9324166409933,
+  "generation_wall_s_all_passes": 409.2096070270054,
+  "end_to_end_s_per_prompt": 8.184192140540109,
+  "reporters": {
+    "harm": {
+      "first_pass": {
+        "n_requests": 50,
+        "valid_levels": {
+          "raw_json": 14,
+          "repaired": 50,
+          "original_check": 48,
+          "tree_valid": 48,
+          "schema_exact": 0,
+          "vocab_ci": 44
+        },
+        "rescued": 0,
+        "original_check_accepted_but_invalid": 0,
+        "truncated": 35,
+        "tokens": {
+          "n": 50,
+          "mean": 6832.84,
+          "median": 8192.0,
+          "p95": 8192.0,
+          "max": 8192.0,
+          "sum": 341642.0
+        },
+        "generate_wall_s": 345.6743320389942,
+        "t_start": 1793950195.7388513,
+        "t_end": 1793950541.417179,
+        "tokens_per_s": 988.334881519235,
+        "effective_guided_backend": null,
+        "chunk_wall_s": [
+          177.11122433400305,
+          168.56310770499113
+        ]
+      },
+      "first_pass_valid": 48,
+      "first_pass_original_check_accepted": 48,
+      "first_pass_original_check_accepted_but_invalid": 0,
+      "final_valid": 50,
+      "final_invalid": 0,
+      "rescued_by_retries": 2,
+      "regeneration_attempts": 2,
+      "truncated_all_passes": 35,
+      "tokens_all_passes": 345821.0,
+      "generate_wall_s_all_passes": 388.87559056599275,
+      "first_pass_s_per_prompt": 6.913486640779883
+    },
+    "benefit": {
+      "first_pass": {
+        "n_requests": 50,
+        "valid_levels": {
+          "raw_json": 4,
+          "repaired": 50,
+          "original_check": 50,
+          "tree_valid": 50,
+          "schema_exact": 0,
+          "vocab_ci": 38
+        },
+        "rescued": 0,
+        "original_check_accepted_but_invalid": 0,
+        "truncated": 46,
+        "tokens": {
+          "n": 50,
+          "mean": 7930.48,
+          "median": 8192.0,
+          "p95": 8192.0,
+          "max": 8192.0,
+          "sum": 396524.0
+        },
+        "generate_wall_s": 365.9913335700112,
+        "t_start": 1793950195.7392988,
+        "t_end": 1793950561.736283,
+        "tokens_per_s": 1083.4245612653233,
+        "effective_guided_backend": null,
+        "chunk_wall_s": [
+          179.95558243100822,
+          186.03575113900297
+        ]
+      },
+      "first_pass_valid": 50,
+      "first_pass_original_check_accepted": 50,
+      "first_pass_original_check_accepted_but_invalid": 0,
+      "final_valid": 50,
+      "final_invalid": 0,
+      "rescued_by_retries": 0,
+      "regeneration_attempts": 0,
+      "truncated_all_passes": 46,
+      "tokens_all_passes": 396524.0,
+      "generate_wall_s_all_passes": 365.9913335700112,
+      "first_pass_s_per_prompt": 7.319826671400224
+    }
+  },
+  "measurements": {
+    "harm": {
+      "stop_kinds": {
+        "eos": 15,
+        "closed_then_trailing_text": 5,
+        "runaway_string": 0,
+        "cut_in_tree": 30
+      },
+      "stakeholders_per_tree": 11.04
+    },
+    "benefit": {
+      "stop_kinds": {
+        "eos": 4,
+        "closed_then_trailing_text": 1,
+        "runaway_string": 0,
+        "cut_in_tree": 45
+      },
+      "stakeholders_per_tree": 9.6
+    },
+    "gpu_utilization_pct": 75.20547945205479,
+    "energy_kWh": 0.10052926534205275
+  }
+}

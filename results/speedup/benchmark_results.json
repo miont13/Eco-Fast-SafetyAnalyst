@@ -1,0 +1,63 @@
+{
+  "cpu": "x86_64",
+  "timings": [
+    {
+      "n_trees": 10,
+      "single_evaluation": {
+        "original": 0.005207372945733368,
+        "vectorized": 0.00012490397784858942,
+        "speedup": 41.69100964939506
+      },
+      "optimization": {
+        "original": 0.8762524749618024,
+        "vectorized": 0.023714812006801367,
+        "evaluations": 144,
+        "speedup": 36.94958554638741
+      }
+    },
+    {
+      "n_trees": 50,
+      "single_evaluation": {
+        "original": 0.02589338691905141,
+        "vectorized": 0.00033254397567361593,
+        "speedup": 77.86454969331682
+      },
+      "optimization": {
+        "original": 4.9925292420666665,
+        "vectorized": 0.054246756015345454,
+        "evaluations": 144,
+        "speedup": 92.03369212814067
+      }
+    },
+    {
+      "n_trees": 100,
+      "single_evaluation": {
+        "original": 0.050026242970488966,
+        "vectorized": 0.0006533049745485187,
+        "speedup": 76.57410385564681
+      },
+      "optimization": {
+        "original": 7.366154675022699,
+        "vectorized": 0.10292710398789495,
+        "evaluations": 144,
+        "speedup": 71.56671459335936
+      }
+    },
+    {
+      "n_trees": 250,
+      "single_evaluation": {
+        "original": 0.12393442005850375,
+        "vectorized": 0.0014843330718576908,
+        "speedup": 83.49502036183551
+      }
+    },
+    {
+      "n_trees": 500,
+      "single_evaluation": {
+        "original": 0.2552571319974959,
+        "vectorized": 0.0028794490499421954,
+        "speedup": 88.64790714134016
+      }
+    }
+  ]
+}

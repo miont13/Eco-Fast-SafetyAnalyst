@@ -1,0 +1,18 @@
+{
+  "variant": "k6",
+  "n_params": 29,
+  "seed": 0,
+  "nll": 140.08728856536723,
+  "iterations": 192,
+  "converged": true,
+  "seconds": 183.7,
+  "calibration_metrics": {
+    "f1": 0.895397489539749,
+    "precision": 0.9385964912280702,
+    "recall": 0.856,
+    "fpr": 0.056,
+    "auroc": 0.9418639999999999,
+    "auprc": 0.9579959965725096,
+    "n_samples": 500
+  }
+}

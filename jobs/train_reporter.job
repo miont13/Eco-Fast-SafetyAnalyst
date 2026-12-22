@@ -1,0 +1,80 @@
+#!/bin/bash
+#SBATCH --job-name=train_reporter
+#SBATCH --partition=gpu_h100
+#SBATCH --nodes=1
+#SBATCH --gpus=4
+#SBATCH --cpus-per-task=64
+#SBATCH --time=14:00:00
+#SBATCH --output=runs_out_err/%x_%j.out
+# Fine-tunes one reporter with QLoRA and merges the adapter into the base model.
+# Usage: sbatch jobs/train_reporter.job <harm|benefit> <full|k6>
+set -e
+case "$1-$2" in
+    harm-full)    NAME=HarmReporter_Full;          DATA=harm_data ;;
+    benefit-full) NAME=BenefitReporter_Full;       DATA=benefit_data ;;
+    harm-k6)      NAME=HarmReporter_Pruned_k6;     DATA=harm_data_k6 ;;
+    benefit-k6)   NAME=BenefitReporter_Pruned_k6;  DATA=benefit_data_k6 ;;
+    *) echo "Usage: sbatch jobs/train_reporter.job <harm|benefit> <full|k6>"; exit 1 ;;
+esac
+
+source jobs/env.sh
+export PYTHONPATH="$PYTHONPATH:$PWD/open-instruct-repo"
+export WANDB_PROJECT="${WANDB_PROJECT:-Eco-Fast-SafetyAnalyst}"
+export ACCELERATE_MIXED_PRECISION=bf16
+
+BASE_MODEL=meta-llama/Meta-Llama-3.1-8B-Instruct
+OUTPUT_DIR="$WORK_DIR/SafetyAnalyst_Output/$NAME"
+mkdir -p "$OUTPUT_DIR"
+
+accelerate launch --num_processes 4 --multi_gpu --mixed_precision bf16 \
+    open-instruct-repo/open_instruct/finetune.py \
+    --exp_name "$NAME" \
+    --model_name_or_path $BASE_MODEL \
+    --tokenizer_name $BASE_MODEL \
+    --use_slow_tokenizer \
+    --use_flash_attn \
+    --gradient_checkpointing \
+    --use_lora \
+    --use_qlora \
+    --lora_rank 64 \
+    --lora_alpha 16 \
+    --lora_dropout 0.1 \
+    --train_file "fine-tuning_data/$DATA.jsonl" \
+    --max_seq_length 18000 \
+    --preprocessing_num_workers 64 \
+    --per_device_train_batch_size 1 \
+    --gradient_accumulation_steps 2 \
+    --learning_rate 1e-4 \
+    --lr_scheduler_type linear \
+    --warmup_ratio 0.03 \
+    --weight_decay 0. \
+    --num_train_epochs 2 \
+    --output_dir "$OUTPUT_DIR" \
+    --with_tracking \
+    --report_to wandb \
+    --logging_steps 1 \
+    --save_strategy steps \
+    --save_steps 200 \
+    --push_to_hub False \
+    --try_launch_beaker_eval_jobs False
+
+ADAPTER_DIR=$(ls -td "$OUTPUT_DIR"/*/ | head -1)
+python open-instruct-repo/open_instruct/merge_lora.py \
+    --base_model_name_or_path $BASE_MODEL \
+    --lora_model_name_or_path "${ADAPTER_DIR%/}" \
+    --output_dir "${OUTPUT_DIR}_merged" \
+    --qlora \
+    --save_tokenizer
+
+# The merged weights are not quantized, but the config still says so
+python - "${OUTPUT_DIR}_merged/config.json" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1]) as f:
+    config = json.load(f)
+config.pop("quantization_config", None)
+with open(sys.argv[1], "w") as f:
+    json.dump(config, f, indent=2)
+PY
+echo "Merged model: ${OUTPUT_DIR}_merged"
