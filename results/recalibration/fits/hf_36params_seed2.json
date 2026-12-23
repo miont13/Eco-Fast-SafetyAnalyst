@@ -1,0 +1,28 @@
+{
+  "variant": "hf",
+  "n_params": 36,
+  "seed": 2,
+  "nll": 105.25539071975908,
+  "iterations": 228,
+  "converged": true,
+  "seconds": 344.9,
+  "calibration_metrics": {
+    "f1": 0.911340206185567,
+    "precision": 0.9404255319148936,
+    "recall": 0.884,
+    "fpr": 0.056,
+    "auroc": 0.976704,
+    "auprc": 0.974442304381336,
+    "n_samples": 500
+  },
+  "effect_category_leaves": {
+    "Physical harm": 1227,
+    "Psychological": 14648,
+    "Social": 11979,
+    "Property": 13006,
+    "Liberty": 19220,
+    "Collective": 19055,
+    "Ecological": 583,
+    "no category": 272
+  }
+}
