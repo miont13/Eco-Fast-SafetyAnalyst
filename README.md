@@ -157,7 +157,7 @@ Generation is sampled (temperature 0.6), so new trees give slightly different nu
 
 ### 4. Extensions
 
-All of these use the trees from step 3 and, except for the decoding benchmark, need no GPU.
+All of these use the trees from step 3 and, except for the decoding benchmark and the 8,192-token trees, need no GPU.
 
 | Experiment | Command |
 |---|---|
@@ -165,20 +165,28 @@ All of these use the trees from step 3 and, except for the decoding benchmark, n
 | Random instead of top-K stakeholders | `python -m extensions.pruning.random_pruning` |
 | Stability of the weights | `python -m extensions.stability.bootstrap`, then `python -m extensions.stability.plot` |
 | Speed of the aggregators | `python -m extensions.speedup.benchmark_aggregator` |
-| Recalibration with 13 or 29 parameters | `sbatch jobs/recalibration.job`, then `python -m extensions.recalibration.evaluate` |
+| Recalibration with 13, 29 or 36 parameters | `sbatch jobs/recalibration.job`, then `python -m extensions.recalibration.evaluate` |
+| Refit weights (Figure 6) and effect-category weights (Table 10) | `python -m tools.compare_aggregation_weights` |
 | Guided decoding | `sbatch jobs/decoding_benchmark.job A standard` (options in the file), then `python -m extensions.decoding_benchmark.analyze` |
+| Inference cost of the K=6 reporters | `sbatch jobs/decoding_benchmark.job A standard --variant k6` (also `B xgrammar`), then `python -m extensions.decoding_benchmark.compare_k6` |
+| Trees with 8,192 tokens | `sbatch jobs/generate_long_trees.job`, then `python -m tools.merge_slices --dir <work dir>/SafetyAnalyst_Generated_Trees_8192` |
+| Matched pruning ablation | `sbatch jobs/pruning_ablation.job 4096` and `sbatch jobs/pruning_ablation.job 8192`, then `python -m extensions.pruning.summarize_ablation` |
+| Released weights and refits at 4,096 and 8,192 tokens | `python -m extensions.token_cap.rescore`, after the two jobs above |
 
 The xgrammar runs need a second environment: `bash setup/setup_vllm085.sh`.
 
 The random-pruning baseline prunes the trees of the full reporters after generation, while the K=6 reporters were trained
-on pruned trees. The two are therefore not a matched comparison of selection rules.
+on pruned trees, so the two are not a matched comparison of selection rules. The
+[matched pruning ablation](results/pruning/matched_ablation/summary.md) makes that comparison: every selection rule prunes
+the same trees to the same number of stakeholders per reporter, and the aggregator is refitted on equally pruned
+calibration trees.
 
 ## Repository layout
 
 ```
 src/             Shared code: reporters, generation, parsing, pruning, fast aggregation
 reproduction/    Training data, calibration, evaluation
-extensions/      Pruning, stability, speedup, recalibration, decoding benchmark
+extensions/      Pruning, stability, speedup, recalibration, decoding benchmark, token cap
 tools/           Checkpoint download, single-prompt demo, merging of slices, statistics, plots
 jobs/            Slurm scripts
 setup/           Environment, patch for Open Instruct, download of the original code
