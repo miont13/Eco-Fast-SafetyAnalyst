@@ -17,6 +17,7 @@ WORK_DIR = Path(os.environ.get("ECOFAST_WORK_DIR") or _default_work_dir())
 # Large files, kept outside the repository
 CHECKPOINT_DIR = WORK_DIR / "SafetyAnalyst_Output"
 TREE_DIR = WORK_DIR / "SafetyAnalyst_Generated_Trees"
+LONG_TREE_DIR = WORK_DIR / "SafetyAnalyst_Generated_Trees_8192"  # trees with a cap of 8,192 tokens, same layout
 BENCHMARK_DIR = WORK_DIR / "SafetyAnalyst_Datasets"
 
 # Files inside the repository
@@ -61,6 +62,14 @@ def calibration_trees(variant):
 
 def benchmark_trees(variant, dataset):
     return TREE_DIR / "benchmarks" / f"{variant}_{dataset}_trees.jsonl"
+
+
+def tree_file(variant, dataset, max_tokens=4096):
+    """Trees of the calibration set ('calibration') or a test set, generated with a cap of 4,096 or 8,192 tokens."""
+    root = {4096: TREE_DIR, 8192: LONG_TREE_DIR}[max_tokens]
+    if dataset == "calibration":
+        return root / "calibration" / f"{variant}_500_trees.jsonl"
+    return root / "benchmarks" / f"{variant}_{dataset}_trees.jsonl"
 
 
 def refit_weights(variant):

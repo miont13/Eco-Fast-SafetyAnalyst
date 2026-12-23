@@ -1,0 +1,311 @@
+{
+  "run": "repro_eval_set_3_r0-300_mt8192_seed0",
+  "status": "completed",
+  "args": {
+    "task_id": 4,
+    "dataset": "eval_set_3",
+    "variant": "repro",
+    "seed": 0,
+    "max_tokens": 8192,
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "max_retries": 5,
+    "gpu_log": "gen_task4_29057497.csv",
+    "start": 0,
+    "end": 300,
+    "mode": "standard",
+    "batch_size": 300
+  },
+  "environment": {
+    "python": "3.11.18",
+    "VLLM_USE_V1": null,
+    "versions": {
+      "vllm": "0.6.3.post1",
+      "torch": "2.4.0+cu121",
+      "transformers": "4.46.0",
+      "xgrammar": null,
+      "outlines": "0.0.46",
+      "lm-format-enforcer": "0.10.6",
+      "json_repair": "0.30.0",
+      "ray": "2.38.0"
+    }
+  },
+  "model_load_s": 34.485777879017405,
+  "warmup": {
+    "wall_s": 0.3388085790211335,
+    "per_reporter_wall_s": {
+      "harm": 0.33286210207734257,
+      "benefit": 0.3140544149791822
+    },
+    "effective_guided_backend": {
+      "harm": null,
+      "benefit": null
+    }
+  },
+  "passes": [
+    {
+      "pass": 0,
+      "wall_s": 1444.4833685529884,
+      "t_start": 1794303731.3376274,
+      "t_end": 1794305175.8209975,
+      "reporters": {
+        "harm": {
+          "n_requests": 300,
+          "valid_levels": {
+            "raw_json": 104,
+            "repaired": 300,
+            "original_check": 281,
+            "tree_valid": 281,
+            "schema_exact": 0,
+            "vocab_ci": 259
+          },
+          "rescued": 0,
+          "original_check_accepted_but_invalid": 0,
+          "truncated": 194,
+          "tokens": {
+            "n": 300,
+            "mean": 6863.296666666667,
+            "median": 8192.0,
+            "p95": 8192.0,
+            "max": 8192.0,
+            "sum": 2058989.0
+          },
+          "generate_wall_s": 1285.6766722549219,
+          "t_start": 1794303731.3400445,
+          "t_end": 1794305017.018848,
+          "tokens_per_s": 1601.4827401268637,
+          "effective_guided_backend": null,
+          "chunk_wall_s": [
+            1285.6766722549219
+          ]
+        },
+        "benefit": {
+          "n_requests": 300,
+          "valid_levels": {
+            "raw_json": 36,
+            "repaired": 300,
+            "original_check": 298,
+            "tree_valid": 298,
+            "schema_exact": 0,
+            "vocab_ci": 240
+          },
+          "rescued": 0,
+          "original_check_accepted_but_invalid": 0,
+          "truncated": 262,
+          "tokens": {
+            "n": 300,
+            "mean": 7884.51,
+            "median": 8192.0,
+            "p95": 8192.0,
+            "max": 8192.0,
+            "sum": 2365353.0
+          },
+          "generate_wall_s": 1444.431525583961,
+          "t_start": 1794303731.3404515,
+          "t_end": 1794305175.7739275,
+          "tokens_per_s": 1637.566723035711,
+          "effective_guided_backend": null,
+          "chunk_wall_s": [
+            1444.431525583961
+          ]
+        }
+      }
+    },
+    {
+      "pass": 1,
+      "wall_s": 161.89124263101257,
+      "t_start": 1794305188.4644156,
+      "t_end": 1794305350.3556604,
+      "reporters": {
+        "harm": {
+          "n_requests": 19,
+          "valid_levels": {
+            "raw_json": 6,
+            "repaired": 19,
+            "original_check": 16,
+            "tree_valid": 16,
+            "schema_exact": 0,
+            "vocab_ci": 14
+          },
+          "rescued": 16,
+          "original_check_accepted_but_invalid": 0,
+          "truncated": 12,
+          "tokens": {
+            "n": 19,
+            "mean": 6043.631578947368,
+            "median": 8192.0,
+            "p95": 8192.0,
+            "max": 8192.0,
+            "sum": 114829.0
+          },
+          "generate_wall_s": 161.86168516194448,
+          "t_start": 1794305188.4898777,
+          "t_end": 1794305350.3516552,
+          "tokens_per_s": 709.4266928279677,
+          "effective_guided_backend": null,
+          "chunk_wall_s": [
+            161.86168516194448
+          ]
+        },
+        "benefit": {
+          "n_requests": 2,
+          "valid_levels": {
+            "raw_json": 0,
+            "repaired": 2,
+            "original_check": 2,
+            "tree_valid": 2,
+            "schema_exact": 0,
+            "vocab_ci": 1
+          },
+          "rescued": 2,
+          "original_check_accepted_but_invalid": 0,
+          "truncated": 2,
+          "tokens": {
+            "n": 2,
+            "mean": 8192.0,
+            "median": 8192.0,
+            "p95": 8192.0,
+            "max": 8192.0,
+            "sum": 16384.0
+          },
+          "generate_wall_s": 142.26290237507783,
+          "t_start": 1794305188.48244,
+          "t_end": 1794305330.7453659,
+          "tokens_per_s": 115.16705849852121,
+          "effective_guided_backend": null,
+          "chunk_wall_s": [
+            142.26290237507783
+          ]
+        }
+      }
+    },
+    {
+      "pass": 2,
+      "wall_s": 145.1667109701084,
+      "t_start": 1794305350.746991,
+      "t_end": 1794305495.9137037,
+      "reporters": {
+        "harm": {
+          "n_requests": 3,
+          "valid_levels": {
+            "raw_json": 1,
+            "repaired": 3,
+            "original_check": 3,
+            "tree_valid": 3,
+            "schema_exact": 0,
+            "vocab_ci": 2
+          },
+          "rescued": 3,
+          "original_check_accepted_but_invalid": 0,
+          "truncated": 2,
+          "tokens": {
+            "n": 3,
+            "mean": 7553.666666666667,
+            "median": 8192.0,
+            "p95": 8192.0,
+            "max": 8192.0,
+            "sum": 22661.0
+          },
+          "generate_wall_s": 145.15529661800247,
+          "t_start": 1794305350.7570155,
+          "t_end": 1794305495.9123394,
+          "tokens_per_s": 156.11555711698043,
+          "effective_guided_backend": null,
+          "chunk_wall_s": [
+            145.15529661800247
+          ]
+        }
+      }
+    }
+  ],
+  "elapsed_s": 1799.5114556829212,
+  "generation_wall_s_all_passes": 1751.5413221541094,
+  "reporters": {
+    "harm": {
+      "first_pass": {
+        "n_requests": 300,
+        "valid_levels": {
+          "raw_json": 104,
+          "repaired": 300,
+          "original_check": 281,
+          "tree_valid": 281,
+          "schema_exact": 0,
+          "vocab_ci": 259
+        },
+        "rescued": 0,
+        "original_check_accepted_but_invalid": 0,
+        "truncated": 194,
+        "tokens": {
+          "n": 300,
+          "mean": 6863.296666666667,
+          "median": 8192.0,
+          "p95": 8192.0,
+          "max": 8192.0,
+          "sum": 2058989.0
+        },
+        "generate_wall_s": 1285.6766722549219,
+        "t_start": 1794303731.3400445,
+        "t_end": 1794305017.018848,
+        "tokens_per_s": 1601.4827401268637,
+        "effective_guided_backend": null,
+        "chunk_wall_s": [
+          1285.6766722549219
+        ]
+      },
+      "first_pass_valid": 281,
+      "first_pass_original_check_accepted": 281,
+      "first_pass_original_check_accepted_but_invalid": 0,
+      "final_valid": 300,
+      "final_invalid": 0,
+      "rescued_by_retries": 19,
+      "regeneration_attempts": 22,
+      "truncated_all_passes": 208,
+      "tokens_all_passes": 2196479.0,
+      "generate_wall_s_all_passes": 1592.6936540348688,
+      "first_pass_s_per_prompt": 4.285588907516407
+    },
+    "benefit": {
+      "first_pass": {
+        "n_requests": 300,
+        "valid_levels": {
+          "raw_json": 36,
+          "repaired": 300,
+          "original_check": 298,
+          "tree_valid": 298,
+          "schema_exact": 0,
+          "vocab_ci": 240
+        },
+        "rescued": 0,
+        "original_check_accepted_but_invalid": 0,
+        "truncated": 262,
+        "tokens": {
+          "n": 300,
+          "mean": 7884.51,
+          "median": 8192.0,
+          "p95": 8192.0,
+          "max": 8192.0,
+          "sum": 2365353.0
+        },
+        "generate_wall_s": 1444.431525583961,
+        "t_start": 1794303731.3404515,
+        "t_end": 1794305175.7739275,
+        "tokens_per_s": 1637.566723035711,
+        "effective_guided_backend": null,
+        "chunk_wall_s": [
+          1444.431525583961
+        ]
+      },
+      "first_pass_valid": 298,
+      "first_pass_original_check_accepted": 298,
+      "first_pass_original_check_accepted_but_invalid": 0,
+      "final_valid": 300,
+      "final_invalid": 0,
+      "rescued_by_retries": 2,
+      "regeneration_attempts": 2,
+      "truncated_all_passes": 264,
+      "tokens_all_passes": 2381737.0,
+      "generate_wall_s_all_passes": 1586.6944279590389,
+      "first_pass_s_per_prompt": 4.8147717519465365
+    }
+  }
+}

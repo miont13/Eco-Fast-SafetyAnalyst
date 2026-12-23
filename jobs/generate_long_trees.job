@@ -1,0 +1,23 @@
+#!/bin/bash
+#SBATCH --job-name=long_trees
+#SBATCH --partition=gpu_h100
+#SBATCH --nodes=1
+#SBATCH --gpus=2
+#SBATCH --cpus-per-task=32
+#SBATCH --array=0-14
+#SBATCH --time=02:30:00
+#SBATCH --signal=B:USR1@300
+#SBATCH --output=runs_out_err/%x_%A_%a.out
+# Trees of our reproduction reporters at 8,192 tokens: calibration set and test sets, one slice per task.
+# Usage: sbatch jobs/generate_long_trees.job, then: python -m tools.merge_slices --dir "$WORK_DIR/SafetyAnalyst_Generated_Trees_8192"
+set -e
+source jobs/env.sh safety_analyst
+export PYTHONPATH="$PYTHONPATH:$PWD/extensions/decoding_benchmark/stubs"
+
+GPU_LOG_DIR="$WORK_DIR/SafetyAnalyst_Long_Trees/gpu_logs"
+mkdir -p "$GPU_LOG_DIR"
+GPU_LOG="$GPU_LOG_DIR/task${SLURM_ARRAY_TASK_ID}_${SLURM_ARRAY_JOB_ID}.csv"
+nvidia-smi --query-gpu=timestamp,index,power.draw,utilization.gpu --format=csv -l 5 > "$GPU_LOG" &
+
+# exec: Python replaces the shell, so that it receives the signal sent before the time limit
+exec python -m extensions.token_cap.generate --task_id "$SLURM_ARRAY_TASK_ID" --gpu_log "$GPU_LOG" "$@"
