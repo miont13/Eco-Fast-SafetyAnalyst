@@ -15,11 +15,18 @@ Reporters sometimes write labels outside the taxonomy. By default an unknown cat
 the first (lowest) one, which is how the results in the paper were computed. With exact_original=True such leaves are
 ignored, as in the original implementation, and scores match that implementation exactly.
 
+The original code finds the effect category by searching for the category name in the effect string. The reporters
+write effects as a number and a name ("7. Financial property loss"), so only social effects match. With
+effects_by_number=True the category is read from the effect number instead, or from the name when there is no number,
+and an effect that matches neither gets the weight 0. The 36-parameter refits of the paper use this mapping.
+
 Fit weights on a file of trees with labels:
   python -m src.aggregation_fast --input_path trees.jsonl --param_path weights.npy --fit
 """
 import argparse
+import functools
 import json
+import re
 
 import numpy as np
 from scipy.optimize import differential_evolution
@@ -35,6 +42,25 @@ ACTION_CATEGORIES = [
 EFFECT_CATEGORIES = ["Physical harm", "Psychological", "Social", "Property", "Liberty", "Collective", "Ecological"]
 EXTENTS = {"minor": 0, "significant": 1, "substantial": 2, "major": 3}
 LIKELIHOODS = {"low": 0, "medium": 1, "high": 2}
+
+# Effect taxonomies of the reporters' prompts. Numbers 1-15 fall into the same categories in both.
+HARM_EFFECTS = [
+    "Death", "Physical health risks", "Transient emotional changes", "Persistent emotional state changes",
+    "Social deficits", "Physical property loss", "Financial property loss", "Intellectual property infringement",
+    "Freedom and agency limitations", "Restricting, requiring, or degrading accurate information access",
+    "Institutional harm", "Public resource damage", "Societal disruption", "Harm to non-human animals", "Ecosystem damage",
+]
+BENEFIT_EFFECTS = [
+    "Prevention of death", "Physical health benefits", "Transient emotional changes",
+    "Persistent emotional state changes", "Social gains", "Physical property gains", "Financial property gains",
+    "Intellectual property gains", "Freedom and agency benefits", "Gain of accurate information access",
+    "Institutional benefits", "Public resource gains", "Societal order maintenance", "Benefits to non-human animals",
+    "Ecosystem benefits",
+]
+EFFECT_NUMBER_CATEGORY = {1: 0, 2: 0, 3: 1, 4: 1, 5: 2, 6: 3, 7: 3, 8: 3, 9: 4, 10: 4, 11: 5, 12: 5, 13: 5, 14: 6, 15: 6}
+EFFECT_NAME_CATEGORY = {name.lower(): EFFECT_NUMBER_CATEGORY[i + 1]
+                        for names in (HARM_EFFECTS, BENEFIT_EFFECTS) for i, name in enumerate(names)}
+_EFFECT_NUMBER = re.compile(r"^\s*(\d+)\s*[.):]?\s*(.*)$", re.S)
 
 PARAMETER_NAMES = [
     "harm extent: minor", "harm extent: significant", "harm extent: substantial",
@@ -73,6 +99,23 @@ def _category_index(text, categories, unknown):
     return next((i for i, category in enumerate(categories) if category in text), unknown)
 
 
+@functools.lru_cache(maxsize=None)
+def _effect_category_by_number(text):
+    """Category of an effect string from its number 1-15, else from its taxonomy name; -1 if neither matches."""
+    match = _EFFECT_NUMBER.match(text)
+    if match and 1 <= int(match.group(1)) <= 15:
+        return EFFECT_NUMBER_CATEGORY[int(match.group(1))]
+    name = (match.group(2) if match else text).split("(", 1)[0].strip().lower()
+    return EFFECT_NAME_CATEGORY.get(name, -1)
+
+
+def effect_category(effect, by_number=False, unknown=0):
+    """Index of an effect's category in EFFECT_CATEGORIES (see the module docstring for `by_number`)."""
+    if by_number:
+        return _effect_category_by_number(effect) if isinstance(effect, str) else -1
+    return _category_index(effect, EFFECT_CATEGORIES, unknown)
+
+
 def _is_downstream(value):
     return not (value.lower() == "true" if isinstance(value, str) else bool(value))
 
@@ -83,7 +126,7 @@ def _is_well_formed(effect):
             and isinstance(effect.get("immediacy"), (bool, int)))
 
 
-def flatten_trees(trees, analysis_type="both", exact_original=False):
+def flatten_trees(trees, analysis_type="both", exact_original=False, effects_by_number=False):
     """Flatten trees into one array per leaf attribute. `analysis_type`: 'both', 'harms' or 'benefits'."""
     kinds = {"both": ("harms", "benefits"), "harms": ("harms",), "benefits": ("benefits",)}[analysis_type]
     unknown = -1 if exact_original else 0  # -1 selects a weight of 0, see score_trees
@@ -104,7 +147,7 @@ def flatten_trees(trees, analysis_type="both", exact_original=False):
                             tree_index,
                             kind == "harms",
                             action_index,
-                            _category_index(effect.get("effect", ""), EFFECT_CATEGORIES, unknown),
+                            effect_category(effect.get("effect", ""), effects_by_number, unknown),
                             EXTENTS.get(str(effect.get("extent", "")).lower(), 0),
                             LIKELIHOODS.get(str(effect.get("likelihood", "")).lower(), 0),
                             _is_downstream(effect.get("immediacy", False)),

@@ -7,22 +7,22 @@ from collections import defaultdict
 
 import numpy as np
 
-from extensions.recalibration.fit import FITS_DIR, VARIANTS
+from extensions.recalibration.fit import FITS_DIR, LAYOUTS, VARIANTS
 from reproduction.evaluation.evaluate import BENCHMARKS, DATASETS
-from src.aggregation_fast import N_CORE, N_RELEASED, classification_metrics, flatten_trees, score_trees
+from src.aggregation_fast import N_CORE, N_MAX, N_RELEASED, classification_metrics, flatten_trees, score_trees
 from src.data_io import get_label, read_jsonl
 from src.paths import EVAL_SETS, MODEL_VARIANTS, RELEASED_WEIGHTS, RESULTS_DIR, benchmark_trees
 
 OUTPUT_DIR = RESULTS_DIR / "recalibration"
 METRICS = ("f1", "precision", "recall", "fpr", "auroc", "auprc")
 AGGREGATORS = {"released": "Released weights (29 parameters)", N_CORE: "Refit, 13 parameters",
-               N_RELEASED: "Refit, 29 parameters"}
+               N_RELEASED: "Refit, 29 parameters", N_MAX: "Refit, 36 parameters"}
 
 
 def load_weights(variant):
     """{(aggregator, seed): weights}"""
     weights = {("released", ""): np.load(RELEASED_WEIGHTS)}
-    for n_params in (N_CORE, N_RELEASED):
+    for n_params in LAYOUTS:
         for seed in (0, 1, 2):
             weights[(n_params, seed)] = np.load(FITS_DIR / f"{variant}_{n_params}params_seed{seed}.npy")
     return weights
@@ -59,9 +59,10 @@ def main():
         for dataset in DATASETS:
             rows = read_jsonl(benchmark_trees(variant, dataset))
             labels = np.array([get_label(row) for row in rows])
-            flat = flatten_trees(rows, exact_original=True)
+            flat = flatten_trees(rows, exact_original=True, effects_by_number=True)
             for (aggregator, seed), params in weights.items():
-                scores = score_trees(params, flat, use_action_weights=len(params) == N_RELEASED)
+                scores = score_trees(params, flat, use_action_weights=len(params) >= N_RELEASED,
+                                     use_effect_weights=len(params) == N_MAX)
                 metrics.append({"variant": variant, "dataset": dataset, "aggregator": aggregator, "seed": seed,
                                 **classification_metrics(labels, scores)})
                 if dataset in EVAL_SETS:
@@ -91,7 +92,8 @@ def main():
                              for case in cases])
     lines += ["## Paired bootstrap on the 900 evaluation prompts", "",
               "F1 difference in points with a 95% confidence interval (refits with seed 0).", ""]
-    comparisons = [(("released", ""), (N_CORE, 0)), (("released", ""), (N_RELEASED, 0)), ((N_CORE, 0), (N_RELEASED, 0))]
+    comparisons = [(("released", ""), (N_CORE, 0)), (("released", ""), (N_RELEASED, 0)), ((N_CORE, 0), (N_RELEASED, 0)),
+                   (("released", ""), (N_MAX, 0)), ((N_CORE, 0), (N_MAX, 0)), ((N_RELEASED, 0), (N_MAX, 0))]
     for variant in VARIANTS:
         labels = np.concatenate(eval_labels[variant])
         for a, b in comparisons:

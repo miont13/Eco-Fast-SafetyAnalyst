@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=pruning_ablation
+#SBATCH --partition=genoa
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=24
+#SBATCH --array=0-13
+#SBATCH --time=01:00:00
+#SBATCH --output=runs_out_err/%x_%A_%a.out
+# Matched pruning ablation: 24 fits per task, one per core (324 fits at 4,096 tokens, 318 at 8,192). CPU only.
+# Usage: sbatch jobs/pruning_ablation.job 4096      (also 8192, after jobs/generate_long_trees.job)
+# Then: python -m extensions.pruning.summarize_ablation
+set -e
+source jobs/env.sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m extensions.pruning.matched_ablation --max_tokens "${1:?4096 or 8192}" --chunk "$SLURM_ARRAY_TASK_ID" \
+    --skip_existing

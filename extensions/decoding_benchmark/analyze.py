@@ -16,7 +16,7 @@ import numpy as np
 
 from extensions.decoding_benchmark.benchmark import RAW_DIR, REPORTERS, RUNS_DIR
 from src.data_io import read_jsonl
-from src.paths import EMISSIONS_DIR, RESULTS_DIR
+from src.paths import EMISSIONS_DIR, MODEL_VARIANTS, RESULTS_DIR
 from src.utils import return_trees_JSON
 
 MODE_NAMES = {"standard": "Standard + json_repair", "lmfe": "Guided, lm-format-enforcer", "outlines": "Guided, outlines",
@@ -158,7 +158,8 @@ def main():
 
     groups = aggregate(runs)
     vllm = {run["args"]["env"]: run["environment"]["versions"]["vllm"] for run in runs}
-    lines = ["# Matched decoding benchmark", "",
+    title = "" if args.variant == "repro" else f", {MODEL_VARIANTS[args.variant]['label']} reporters"
+    lines = [f"# Matched decoding benchmark{title}", "",
              f"{args.num_prompts} prompts, at most {args.max_tokens} tokens; mean ± standard deviation over seeds. Validity, "
              "truncation and tree size refer to the first attempt. 'Valid' means that a tree could be parsed after "
              "json_repair, which also closes outputs that were cut off at the token cap.", ""]
@@ -180,7 +181,7 @@ def main():
     ):
         lines += [f"## {title}", ""] + table(groups, vllm, columns)
 
-    path = RESULTS_DIR / "decoding_benchmark" / "summary.md"
+    path = RESULTS_DIR / "decoding_benchmark" / ("summary.md" if args.variant == "repro" else f"summary_{args.variant}.md")
     path.write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
 
